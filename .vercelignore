@@ -1,0 +1,15 @@
+# Environments & local tooling
+.env*
+.venv-vision/
+__pycache__/
+*.pyc
+eng.traineddata
+/data/
+*.tsbuildinfo
+
+# Database schema & Python seeders (GitHub repo only)
+/scripts
+/supabase
+
+# GitHub showcase docs, screenshots, video & GIF
+/docs
