@@ -58,6 +58,7 @@ import {
 import { getItemOrientation, getPlatformVisual } from "@/lib/consoleThemes";
 import { ConsoleIcon } from "@/components/ConsoleIcon";
 import { AuthModal } from "@/components/AuthModal";
+import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 
 type ViewMode = "home" | "library" | "wishlist" | "catalog";
 type LibraryStage = "consoles" | "games";
@@ -592,7 +593,14 @@ export default function KaseApp() {
 
   async function handleSignOut() {
     try {
-      await fetch("/api/auth/signout", { method: "POST" });
+      const browserSupabase = createBrowserSupabaseClient();
+      if (browserSupabase) {
+        await browserSupabase.auth.signOut();
+      }
+      const res = await fetch("/auth/signout", { method: "POST" });
+      if (!res.ok) {
+        throw new Error(`Sign out failed: HTTP ${res.status}`);
+      }
       setCurrentUser(null);
       setCollection([]);
       setWishlist([]);
