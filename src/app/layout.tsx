@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
-import { PwaRegister } from "@/components/PwaRegister";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -27,12 +26,6 @@ export const metadata: Metadata = {
   title: "Kase — Acervo de Mídia Física",
   description:
     "Organize jogos e consoles em mídia física com scanner por foto, sorteio do que jogar e catálogo completo de edições.",
-  manifest: "/manifest.webmanifest",
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: "black-translucent",
-    title: "Kase",
-  },
   icons: {
     icon: [
       { url: "/icons/icon-192x192.png", sizes: "192x192", type: "image/png" },
@@ -55,7 +48,6 @@ export default function RootLayout({
       className={`dark ${plusJakarta.variable} ${inter.variable}`}
     >
       <body className="min-h-screen kase-canvas antialiased selection:bg-[#6366f1] selection:text-white">
-        <PwaRegister />
         {children}
       </body>
     </html>

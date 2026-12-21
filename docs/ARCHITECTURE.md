@@ -1,6 +1,6 @@
 # Arquitetura Técnica — Kase
 
-Este documento resume os componentes internos do **Kase — Acervo de Mídia Física** para manutenção, self-hosting e extensão.
+Este documento resume os componentes internos da aplicação web **Kase — Acervo de Mídia Física**.
 
 ---
 
@@ -53,10 +53,3 @@ Este documento resume os componentes internos do **Kase — Acervo de Mídia Fí
 - `GET/POST /api/collection` e `PATCH/DELETE /api/collection/[id]`: listam apenas itens do usuário autenticado via RLS (retornam `[]` para visitantes e `401` em mutações sem sessão). Ao salvar com `barcode`, aprende o EAN/UPC na edição correspondente em `game_editions`.
 - `GET/POST /api/wishlist` e `DELETE /api/wishlist/[id]`: gerenciamento da lista de desejos pessoal por RLS (`401` em mutações sem sessão).
 - `GET /api/editions`, `GET /api/suggest`, `POST /api/scan/match`, `POST /api/scan/match-batch`: endpoints públicos de busca no catálogo compartilhado e matching visual/OCR.
-
----
-
-## 4. PWA e Offline (`src/app/manifest.ts`, `public/sw.js`)
-
-- `/manifest.webmanifest` gerado pelo Next.js App Router (`display: "standalone"`, ícones `192x192`, `512x512` e `maskable` em `public/icons/`, além de shortcuts para `/?action=scan` e `/?view=library`).
-- `public/sw.js` registrado por `PwaRegister.tsx`: cacheia apenas o shell estático da própria origem e o binário `/wasm/zxing_reader.wasm`, deixando rotas `/api/*` e CDNs externos de modelos (`huggingface.co`, `jsdelivr`) fora da interceptação para não interferir no cache próprio do navegador.
