@@ -29,6 +29,9 @@ O **Kase** foi construído para colecionadores que querem catalogar caixas, edi�
 
 Todo o pipeline de visão computacional roda **localmente no navegador do usuário** (WebAssembly + Canvas + WebGPU opcional), enquanto o **PostgreSQL no Supabase** resolve em milissegundos correspondências exatas e aproximadas entre **53.081 jogos**, **72.044 edições/variações** (*Black Label*, *Greatest Hits*, *Favoritos*, *Platinum*, *Essentials*, *Player's Choice*, *The Best*, etc.) e **38.645 assinaturas visuais de capas** indexadas com `pgvector`.
 
+> [!NOTE]
+> **Desenvolvimento assistido por IA:** Inteligência Artificial (IA) foi utilizada como ferramenta de apoio durante a criação deste projeto (código, estruturação, documentação e materiais visuais).
+
 ---
 
 ## Principais Recursos
